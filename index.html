@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGRODATA SOLUTIONS – Gestión del Conocimiento</title>
+  <meta name="description"
+    content="Dashboard de Gestión del Conocimiento para AGRODATA SOLUTIONS, empresa tecnológica del sector agrícola colombiano." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <div class="app-wrapper">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🌿</div>
+        <span class="logo-text">AGRODATA</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#inicio" class="nav-item active" data-section="inicio" id="nav-inicio">
+          <span class="nav-label">Inicio</span>
+        </a>
+
+        <div class="nav-group-label">Marco Teórico</div>
+        <a href="#concepto" class="nav-item" data-section="concepto" id="nav-concepto">
+          <span class="nav-label">Concepto GC</span>
+        </a>
+        <a href="#conocimiento" class="nav-item" data-section="conocimiento" id="nav-conocimiento">
+          <span class="nav-label">Tipos de Conocimiento</span>
+        </a>
+        <a href="#proceso" class="nav-item" data-section="proceso" id="nav-proceso">
+          <span class="nav-label">Proceso GC</span>
+        </a>
+        <a href="#diagrama" class="nav-item" data-section="diagrama" id="nav-diagrama">
+          <span class="nav-label">Representación Gráfica</span>
+        </a>
+
+        <div class="nav-group-label">Gestión Activa</div>
+        <a href="#captura" class="nav-item" data-section="captura" id="nav-captura">
+          <span class="nav-label">Captura de Conocimiento</span>
+        </a>
+        <a href="#aplicacion" class="nav-item" data-section="aplicacion" id="nav-aplicacion">
+          <span class="nav-label">Aplicación</span>
+        </a>
+
+        <div class="nav-group-label">Resultados</div>
+        <a href="#reportes" class="nav-item" data-section="reportes" id="nav-reportes">
+          <span class="nav-label">Reportes</span>
+        </a>
+        <a href="#conclusiones" class="nav-item" data-section="conclusiones" id="nav-conclusiones">
+          <span class="nav-label">Conclusiones</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">JS</div>
+        <div class="user-info">
+          <span class="user-role">Hector Julio Sierra</span>
+          <span class="user-role">Juan Sebastian Ruiz</span>
+          <span class="user-role">Laura Valentina Guevara</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <div>
+            <h1 class="header-title" id="header-title">Inicio</h1>
+            <p class="header-sub">AGRODATA SOLUTIONS · Colombia</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section active" id="inicio">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <div class="hero-tag">Empresa Tecnológica Agrícola · Colombia</div>
+            <h2 class="hero-heading">Gestión del <span class="highlight">Conocimiento</span></h2>
+            <p class="hero-desc">Cómo AGRODATA SOLUTIONS usa datos, sensores e inteligencia artificial para mejorar la
+              productividad agrícola y tomar decisiones inteligentes.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="goTo('concepto')">Explorar Marco Teórico →</button>
+              <button class="btn-ghost" onclick="goTo('captura')">Registrar Conocimiento</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="metric-grid">
+                <div class="metric-box"><span class="metric-val">94%</span><span class="metric-lbl">Precisión IA</span></div>
+                <div class="metric-box accent"><span class="metric-val">2.3M</span><span class="metric-lbl">Datos/día</span></div>
+                <div class="metric-box"><span class="metric-val">560</span><span class="metric-lbl">Cultivos</span></div>
+                <div class="metric-box accent"><span class="metric-val">38%</span><span class="metric-lbl">↑ Rendimiento</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-row">
+          <div class="card card-sm">
+            <div class="card-icon">📡</div>
+            <h3>Sensores IoT</h3>
+            <p>Monitoreo en tiempo real de suelo, humedad y temperatura en cultivos.</p>
+          </div>
+          <div class="card card-sm">
+            <div class="card-icon">🤖</div>
+            <h3>Inteligencia Artificial</h3>
+            <p>Predicción de cosechas y detección temprana de enfermedades.</p>
+          </div>
+          <div class="card card-sm">
+            <div class="card-icon">☁️</div>
+            <h3>Análisis en la Nube</h3>
+            <p>Históricos de producción accesibles desde cualquier dispositivo.</p>
+          </div>
+          <div class="card card-sm">
+            <div class="card-icon">🌦️</div>
+            <h3>Monitoreo Climático</h3>
+            <p>Alertas tempranas para prevenir riesgos por cambios climáticos.</p>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <h3>🗺️ Cómo navegar este dashboard</h3>
+          <div class="nav-map-grid">
+            <div class="nav-map-item" onclick="goTo('concepto')">
+              <div class="nav-map-num">01</div>
+              <div class="nav-map-icon">📖</div>
+              <div><strong>Concepto GC</strong><p>¿Qué es y por qué importa la gestión del conocimiento?</p></div>
+            </div>
+            <div class="nav-map-item" onclick="goTo('conocimiento')">
+              <div class="nav-map-num">02</div>
+              <div class="nav-map-icon">🧠</div>
+              <div><strong>Tipos de Conocimiento</strong><p>Tácito vs. explícito y el modelo SECI.</p></div>
+            </div>
+            <div class="nav-map-item" onclick="goTo('proceso')">
+              <div class="nav-map-num">03</div>
+              <div class="nav-map-icon">🔄</div>
+              <div><strong>Proceso GC</strong><p>El ciclo de 5 etapas que aplica AGRODATA.</p></div>
+            </div>
+            <div class="nav-map-item highlight-map" onclick="goTo('captura')">
+              <div class="nav-map-num">04</div>
+              <div class="nav-map-icon">📋</div>
+              <div><strong>Captura de Conocimiento</strong><p>Registra tu experiencia y genera artículos.</p></div>
+            </div>
+            <div class="nav-map-item" onclick="goTo('aplicacion')">
+              <div class="nav-map-num">05</div>
+              <div class="nav-map-icon">⚙️</div>
+              <div><strong>Aplicación</strong><p>Cómo AGRODATA implementa todo en la organización.</p></div>
+            </div>
+            <div class="nav-map-item" onclick="goTo('reportes')">
+              <div class="nav-map-num">06</div>
+              <div class="nav-map-icon">📊</div>
+              <div><strong>Reportes</strong><p>Visualización de datos de cultivos y rendimiento.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="concepto">
+        <div class="section-header">
+          <h2>📖 Concepto de Gestión del Conocimiento</h2>
+          <p>Capturar, organizar y utilizar toda la información generada en los cultivos.</p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-icon-lg">💡</div>
+            <h3>¿Qué es?</h3>
+            <p>La gestión del conocimiento en AGRODATA SOLUTIONS consiste en <strong>capturar, organizar y
+                utilizar</strong> toda la información generada en los cultivos (clima, suelo, producción) para mejorar la productividad agrícola.</p>
+            <div class="tag-row">
+              <span class="tag">Datos</span><span class="tag">Organización</span><span class="tag">Productividad</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon-lg">🔧</div>
+            <h3>Problemas que soluciona</h3>
+            <ul class="check-list">
+              <li>✔ Decisiones basadas solo en experiencia empírica</li>
+              <li>✔ Pérdida de datos históricos de cultivos</li>
+              <li>✔ Baja eficiencia en producción agrícola</li>
+              <li>✔ Falta de información en pequeños productores</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card mt-2">
+          <h3>⭐ Importancia</h3>
+          <div class="importance-grid">
+            <div class="imp-item"><span class="imp-icon">⚡</span>
+              <div><strong>Tiempo Real</strong><p>Mejora la toma de decisiones en tiempo real</p></div>
+            </div>
+            <div class="imp-item"><span class="imp-icon">🛡️</span>
+              <div><strong>Reduce Pérdidas</strong><p>Minimiza pérdidas en cultivos tomando acciones preventivas</p></div>
+            </div>
+            <div class="imp-item"><span class="imp-icon">🌦️</span>
+              <div><strong>Riesgos Climáticos</strong><p>Permite predecir y mitigar riesgos climáticos</p></div>
+            </div>
+            <div class="imp-item"><span class="imp-icon">🎯</span>
+              <div><strong>Optimización</strong><p>Optimiza el uso de agua y fertilizantes</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('inicio')">← Inicio</button>
+          <button class="btn-primary" onclick="goTo('conocimiento')">Tipos de Conocimiento →</button>
+        </div>
+      </section>
+
+      <section class="section" id="conocimiento">
+        <div class="section-header">
+          <h2>🧠 Tipos de Conocimiento</h2>
+          <p>Basado en el modelo de Nonaka y Takeuchi</p>
+        </div>
+        <div class="two-col">
+          <div class="card card-tacito">
+            <div class="tipo-badge">🔹 Conocimiento Tácito</div>
+            <p class="tipo-desc">Es el conocimiento que tienen los <strong>agricultores por experiencia</strong>,
+              difícil de codificar o transferir formalmente.</p>
+            <h4>Ejemplos:</h4>
+            <ul class="check-list">
+              <li>Saber cuándo sembrar según el clima sin usar tecnología</li>
+              <li>Reconocer enfermedades de plantas solo con observarlas</li>
+              <li>Técnicas tradicionales transmitidas por generaciones</li>
+            </ul>
+            <div class="progress-wrap">
+              <span>Nivel de digitalización</span>
+              <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
+              <span class="progress-pct">25%</span>
+            </div>
+          </div>
+          <div class="card card-explicito">
+            <div class="tipo-badge alt">🔹 Conocimiento Explícito</div>
+            <p class="tipo-desc">Es el conocimiento que está <strong>documentado o digitalizado</strong>, accesible a
+              través de la plataforma de AGRODATA.</p>
+            <h4>Ejemplos:</h4>
+            <ul class="check-list">
+              <li>Datos almacenados en la plataforma sobre cultivos</li>
+              <li>Reportes de producción y rendimiento</li>
+              <li>Modelos generados por IA</li>
+              <li>Manuales de uso del sistema</li>
+            </ul>
+            <div class="progress-wrap">
+              <span>Nivel de digitalización</span>
+              <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+              <span class="progress-pct">85%</span>
+            </div>
+          </div>
+        </div>
+        <div class="card mt-2">
+          <h3>Modelo SECI de Conversión del Conocimiento</h3>
+          <div class="seci-grid">
+            <div class="seci-box">
+              <div class="seci-title">S – Socialización</div>
+              <div class="seci-sub">Tácito → Tácito</div>
+              <p>Intercambio directo entre agricultores en campo.</p>
+            </div>
+            <div class="seci-box alt">
+              <div class="seci-title">E – Externalización</div>
+              <div class="seci-sub">Tácito → Explícito</div>
+              <p>Documentar el saber empírico en manuales y datos.</p>
+            </div>
+            <div class="seci-box alt">
+              <div class="seci-title">C – Combinación</div>
+              <div class="seci-sub">Explícito → Explícito</div>
+              <p>Cruzar bases de datos para generar modelos predictivos.</p>
+            </div>
+            <div class="seci-box">
+              <div class="seci-title">I – Internalización</div>
+              <div class="seci-sub">Explícito → Tácito</div>
+              <p>El agricultor aprende e incorpora las recomendaciones del sistema.</p>
+            </div>
+          </div>
+        </div>
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('concepto')">← Concepto GC</button>
+          <button class="btn-primary" onclick="goTo('proceso')">Proceso GC →</button>
+        </div>
+      </section>
+
+      <section class="section" id="proceso">
+        <div class="section-header">
+          <h2>🔄 Proceso de Gestión del Conocimiento</h2>
+          <p>AGRODATA aplica un ciclo continuo de 5 etapas</p>
+        </div>
+        <div class="proceso-timeline">
+          <div class="timeline-item">
+            <div class="tl-bubble">1</div>
+            <div class="tl-card">
+              <h3>Creación</h3>
+              <p>Se genera conocimiento a partir de datos de sensores, observaciones de agricultores y análisis de resultados.</p>
+              <div class="tl-example">Ej: detectar que cierta semilla rinde más en un tipo de suelo.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-bubble">2</div>
+            <div class="tl-card">
+              <h3>Captura</h3>
+              <p>Registro automático desde sensores IoT, formularios digitales de agricultores y reportes de técnicos.</p>
+              <div class="tl-example">→ Usa la sección <strong>Captura de Conocimiento</strong> para registrar experiencias del equipo.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-bubble">3</div>
+            <div class="tl-card">
+              <h3>Almacenamiento</h3>
+              <p>Se guarda en bases de datos en la nube, históricos de cultivos y sistemas de análisis agrícola.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-bubble">4</div>
+            <div class="tl-card">
+              <h3>Compartición</h3>
+              <p>Se distribuye a través de apps móviles, reportes digitales y capacitaciones técnicas a agricultores.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-bubble">5</div>
+            <div class="tl-card">
+              <h3>Aplicación</h3>
+              <p>Se usa para tomar decisiones sobre siembra, prevenir plagas y optimizar recursos.</p>
+              <div class="tl-example">Ej: recomendar el mejor momento para fertilizar.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card mt-2 cycle-card">
+          <h3>El Ciclo Continuo del Conocimiento</h3>
+          <div class="cycle-diagram">
+            <div class="cycle-node">Datos</div>
+            <div class="cycle-arrow">→</div>
+            <div class="cycle-node">Conocimiento</div>
+            <div class="cycle-arrow">→</div>
+            <div class="cycle-node">Decisiones</div>
+            <div class="cycle-arrow cycle-back">Nuevos datos</div>
+          </div>
+        </div>
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('conocimiento')">← Tipos de Conocimiento</button>
+          <button class="btn-primary" onclick="goTo('diagrama')">Representación Gráfica →</button>
+        </div>
+      </section>
+
+      <section class="section" id="diagrama">
+        <div class="section-header">
+          <h2>Representación Gráfica del Proceso</h2>
+          <p>Diagrama de flujo en AGRODATA SOLUTIONS</p>
+        </div>
+
+        <div class="card">
+          <h3>Diagrama de Flujo — Ciclo de Gestión del Conocimiento</h3>
+          <p class="chart-sub">Proceso completo desde la generación del dato hasta su aplicación en campo</p>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 780 900" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+              <defs>
+                <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L8,3 z" fill="#19a994"/>
+                </marker>
+                <marker id="arr-back" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L8,3 z" fill="#2ec4b0"/>
+                </marker>
+              </defs>
+
+              <rect x="240" y="20" width="300" height="52" rx="26" fill="#0d2d26" stroke="#2ec4b0" stroke-width="1.5"/>
+              <text x="390" y="41" text-anchor="middle" fill="#2ec4b0" font-size="11" font-weight="700" letter-spacing="1">INICIO</text>
+              <text x="390" y="58" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10.5">Necesidad de información agrícola</text>
+
+              <line x1="390" y1="72" x2="390" y2="100" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="30" y="104" width="200" height="56" rx="10" fill="#e8f5f3" stroke="#19a994" stroke-width="1.2"/>
+              <text x="130" y="127" text-anchor="middle" fill="#0d2d26" font-size="11" font-weight="700">Sensores IoT</text>
+              <text x="130" y="146" text-anchor="middle" fill="#5a7a74" font-size="10">Suelo · Humedad · Temperatura</text>
+
+              <rect x="290" y="104" width="200" height="56" rx="10" fill="#e8f5f3" stroke="#19a994" stroke-width="1.2"/>
+              <text x="390" y="127" text-anchor="middle" fill="#0d2d26" font-size="11" font-weight="700">Agricultores</text>
+              <text x="390" y="146" text-anchor="middle" fill="#5a7a74" font-size="10">Experiencia tácita en campo</text>
+
+              <rect x="550" y="104" width="200" height="56" rx="10" fill="#e8f5f3" stroke="#19a994" stroke-width="1.2"/>
+              <text x="650" y="127" text-anchor="middle" fill="#0d2d26" font-size="11" font-weight="700">Reportes Técnicos</text>
+              <text x="650" y="146" text-anchor="middle" fill="#5a7a74" font-size="10">Análisis y resultados previos</text>
+
+              <line x1="130" y1="160" x2="130" y2="184" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="390" y1="160" x2="390" y2="184" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="650" y1="160" x2="650" y2="184" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="130" y1="184" x2="650" y2="184" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="390" y1="184" x2="390" y2="204" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="240" y="208" width="300" height="60" rx="10" fill="#0d7a6e"/>
+              <text x="310" y="232" fill="rgba(255,255,255,0.25)" font-size="28" font-weight="900">01</text>
+              <text x="390" y="233" text-anchor="middle" fill="white" font-size="12" font-weight="800">CREACIÓN</text>
+              <text x="390" y="251" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">Conocimiento generado desde datos observados</text>
+
+              <line x1="390" y1="268" x2="390" y2="296" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <polygon points="390,300 480,340 390,380 300,340" fill="#e8a020" stroke="none"/>
+              <text x="390" y="336" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">¿Conocimiento</text>
+              <text x="390" y="352" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">validado?</text>
+
+              <line x1="480" y1="340" x2="620" y2="340" stroke="#e8a020" stroke-width="1.2" stroke-dasharray="5,3"/>
+              <rect x="622" y="320" width="118" height="40" rx="8" fill="#fff8f0" stroke="#e8a020" stroke-width="1"/>
+              <text x="681" y="337" text-anchor="middle" fill="#e8a020" font-size="10" font-weight="700">No →</text>
+              <text x="681" y="352" text-anchor="middle" fill="#e8a020" font-size="10">Revisión y ajuste</text>
+
+              <line x1="390" y1="380" x2="390" y2="408" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+              <text x="402" y="399" fill="#4caf82" font-size="10" font-weight="700">Sí</text>
+
+              <rect x="240" y="412" width="300" height="60" rx="10" fill="#19a994"/>
+              <text x="310" y="436" fill="rgba(255,255,255,0.25)" font-size="28" font-weight="900">02</text>
+              <text x="390" y="437" text-anchor="middle" fill="white" font-size="12" font-weight="800">CAPTURA</text>
+              <text x="390" y="455" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">Formularios digitales · Plataforma AGRODATA</text>
+
+              <line x1="390" y1="472" x2="390" y2="500" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="240" y="504" width="300" height="60" rx="10" fill="#2ec4b0"/>
+              <text x="310" y="528" fill="rgba(255,255,255,0.25)" font-size="28" font-weight="900">03</text>
+              <text x="390" y="529" text-anchor="middle" fill="white" font-size="12" font-weight="800">ALMACENAMIENTO</text>
+              <text x="390" y="547" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">Base de datos en la nube · Históricos · IA</text>
+
+              <line x1="390" y1="564" x2="390" y2="592" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="100" y="596" width="240" height="64" rx="10" fill="#4caf82"/>
+              <text x="140" y="620" fill="rgba(255,255,255,0.25)" font-size="24" font-weight="900">04</text>
+              <text x="220" y="621" text-anchor="middle" fill="white" font-size="12" font-weight="800">COMPARTICIÓN</text>
+              <text x="220" y="640" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">App · Dashboard · Capacitaciones</text>
+
+              <rect x="440" y="596" width="240" height="64" rx="10" fill="#0d7a6e"/>
+              <text x="480" y="620" fill="rgba(255,255,255,0.25)" font-size="24" font-weight="900">05</text>
+              <text x="560" y="621" text-anchor="middle" fill="white" font-size="12" font-weight="800">APLICACIÓN</text>
+              <text x="560" y="640" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">Siembra · Prevención · Optimización</text>
+
+              <line x1="390" y1="592" x2="220" y2="592" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="390" y1="592" x2="560" y2="592" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="220" y1="592" x2="220" y2="596" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+              <line x1="560" y1="592" x2="560" y2="596" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <line x1="220" y1="660" x2="220" y2="680" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="560" y1="660" x2="560" y2="680" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="220" y1="680" x2="560" y2="680" stroke="#19a994" stroke-width="1.2"/>
+              <line x1="390" y1="680" x2="390" y2="704" stroke="#19a994" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="240" y="708" width="300" height="60" rx="10" fill="#0d2d26" stroke="#2ec4b0" stroke-width="1.5"/>
+              <text x="390" y="733" text-anchor="middle" fill="white" font-size="12" font-weight="800">RESULTADO</text>
+              <text x="390" y="751" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">+38% productividad · 94% precisión · Menor riesgo</text>
+
+              <line x1="390" y1="768" x2="390" y2="796" stroke="#2ec4b0" stroke-width="1.5" marker-end="url(#arr-back)"/>
+
+              <rect x="220" y="800" width="340" height="52" rx="10" fill="none" stroke="#2ec4b0" stroke-width="1.5" stroke-dasharray="6,3"/>
+              <text x="390" y="822" text-anchor="middle" fill="#2ec4b0" font-size="11" font-weight="700">RETROALIMENTACIÓN</text>
+              <text x="390" y="840" text-anchor="middle" fill="#5a7a74" font-size="10">Los nuevos datos reinician el ciclo → Creación</text>
+
+              <line x1="220" y1="826" x2="60" y2="826" stroke="#2ec4b0" stroke-width="1.2" stroke-dasharray="5,3"/>
+              <line x1="60" y1="826" x2="60" y2="238" stroke="#2ec4b0" stroke-width="1.2" stroke-dasharray="5,3"/>
+              <line x1="60" y1="238" x2="240" y2="238" stroke="#2ec4b0" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr-back)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('proceso')">← Proceso GC</button>
+          <button class="btn-primary" onclick="goTo('captura')">Registrar Conocimiento →</button>
+        </div>
+      </section>
+
+      <section class="section" id="captura">
+        <div class="section-header">
+          <h2>📋 Captura de Conocimiento</h2>
+          <p>Registro de experiencias y saberes de los trabajadores de AGRODATA SOLUTIONS</p>
+        </div>
+
+        <div class="card captura-form-card">
+          <h3>📝 Registrar Nueva Experiencia</h3>
+          <p style="margin-bottom: 20px;">Completa el formulario con tu conocimiento agrícola. Esta información se convertirá en un artículo de conocimiento para toda la organización.</p>
+          <div class="captura-form">
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label class="form-label">Nombre del trabajador</label>
+                <input type="text" id="cap-nombre" class="form-input" placeholder="Ej: María González" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cargo o rol</label>
+                <input type="text" id="cap-cargo" class="form-input" placeholder="Ej: Técnico de campo" />
+              </div>
+            </div>
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label class="form-label">Área de conocimiento</label>
+                <select id="cap-area" class="form-input">
+                  <option value="">Seleccionar área...</option>
+                  <option value="Cultivos y Siembra">Cultivos y Siembra</option>
+                  <option value="Control de Plagas">Control de Plagas</option>
+                  <option value="Tecnología e IoT">Tecnología e IoT</option>
+                  <option value="Clima y Riesgos">Clima y Riesgos</option>
+                  <option value="Suelo y Fertilización">Suelo y Fertilización</option>
+                  <option value="Cosecha y Post-cosecha">Cosecha y Post-cosecha</option>
+                  <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tipo de conocimiento</label>
+                <select id="cap-tipo" class="form-input">
+                  <option value="">Seleccionar tipo...</option>
+                  <option value="Tácito (experiencia práctica)">Tácito (experiencia práctica)</option>
+                  <option value="Explícito (documentado)">Explícito (documentado)</option>
+                  <option value="Lección aprendida">Lección aprendida</option>
+                  <option value="Buena práctica">Buena práctica</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Título del conocimiento</label>
+              <input type="text" id="cap-titulo" class="form-input" placeholder="Ej: Técnica de riego eficiente para cultivos de maíz en temporada seca" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Descripción de la experiencia o conocimiento</label>
+              <textarea id="cap-descripcion" class="form-input form-textarea" rows="4" placeholder="Describe detalladamente qué aprendiste, cómo lo aplicas y por qué funciona..."></textarea>
+            </div>
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label class="form-label">¿Qué problema resuelve?</label>
+                <input type="text" id="cap-problema" class="form-input" placeholder="Ej: Pérdida de agua por evaporación excesiva" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Resultado o impacto obtenido</label>
+                <input type="text" id="cap-resultado" class="form-input" placeholder="Ej: Reducción del 30% en consumo de agua" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Recomendación para otros trabajadores</label>
+              <textarea id="cap-recomendacion" class="form-input form-textarea" rows="2" placeholder="¿Qué le dirías a un colega que quiere aplicar este conocimiento?"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="publicarArticulo()">Publicar como Artículo ✍️</button>
+              <button class="btn-ghost-green" onclick="limpiarFormulario()">Limpiar formulario</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="captura-articulos-header">
+          <h3>📚 Artículos de Conocimiento Publicados</h3>
+          <span id="articulos-count" class="articulos-badge">0 artículos</span>
+        </div>
+        <div id="articulos-container" class="articulos-container">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>Aún no hay artículos publicados.</p>
+            <p>Completa el formulario y comparte tu conocimiento con el equipo.</p>
+          </div>
+        </div>
+
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('proceso')">← Proceso GC</button>
+          <button class="btn-primary" onclick="goTo('aplicacion')">Ver Aplicación →</button>
+        </div>
+      </section>
+
+      <section class="section" id="aplicacion">
+        <div class="section-header">
+          <h2>⚙️ Aplicación en la Organización</h2>
+          <p>Cómo AGRODATA implementa la gestión del conocimiento</p>
+        </div>
+        <div class="three-col">
+          <div class="card">
+            <h3>🌾 Conocimientos Clave</h3>
+            <ul class="check-list spaced">
+              <li>Agricultura de precisión</li>
+              <li>Análisis de datos</li>
+              <li>Clima y su impacto en cultivos</li>
+              <li>IA aplicada al agro</li>
+              <li>Uso de sensores IoT</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📡 Canales de Transmisión</h3>
+            <ul class="check-list spaced">
+              <li>Apps móviles para agricultores</li>
+              <li>Paneles de control (Dashboard)</li>
+              <li>Capacitaciones técnicas</li>
+              <li>Soporte técnico en campo</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🚀 Mejoras Propuestas</h3>
+            <ul class="check-list spaced">
+              <li>Plataformas educativas digitales</li>
+              <li>Capacitar agricultores en TI</li>
+              <li>Integrar datos en un solo sistema</li>
+              <li>Modelo SECI de gestión</li>
+              <li>Reportes automáticos más claros</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card mt-2">
+          <h3>⚠️ Problemas Identificados</h3>
+          <div class="problems-grid">
+            <div class="problem-item">
+              <div class="problem-icon">🧑‍🌾</div>
+              <div><strong>Dependencia empírica</strong><p>Alta dependencia del conocimiento empírico no documentado.</p></div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-icon">📶</div>
+              <div><strong>Baja digitalización rural</strong><p>Zonas rurales con baja conectividad o acceso a dispositivos.</p></div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-icon">🤝</div>
+              <div><strong>Dificultad de compartir</strong><p>Poca transferencia de conocimiento entre agricultores.</p></div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-icon">🛠️</div>
+              <div><strong>Cultura tecnológica</strong><p>Falta de cultura tecnológica en pequeños productores.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('captura')">← Captura de Conocimiento</button>
+          <button class="btn-primary" onclick="goTo('reportes')">Ver Reportes →</button>
+        </div>
+      </section>
+
+      <section class="section" id="reportes">
+        <div class="section-header">
+          <h2>📊 Reportes Automáticos</h2>
+          <p>Visualización de datos agregados de cultivos y rendimiento</p>
+        </div>
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <h3>Total Producciones Registradas</h3>
+            <p class="chart-sub">Tendencia acumulada de cosechas digitalizadas</p>
+            <canvas id="lineChart" height="160"></canvas>
+          </div>
+          <div class="card chart-card">
+            <h3>Rendimientos por Mes</h3>
+            <p class="chart-sub">Kg promedio por hectárea · Año en curso</p>
+            <canvas id="barChart" height="160"></canvas>
+          </div>
+          <div class="card chart-card">
+            <h3>Distribución por Cultivo</h3>
+            <p class="chart-sub">Porcentaje por tipo de cultivo monitoreado</p>
+            <canvas id="doughnutChart" height="160"></canvas>
+          </div>
+          <div class="card chart-card">
+            <h3>Recursos del Sistema</h3>
+            <p class="chart-sub">Uso de canales de conocimiento</p>
+            <div class="resource-list">
+              <div class="res-item">
+                <div class="res-icon">📱</div>
+                <div class="res-info">
+                  <div class="res-name">App Móvil</div>
+                  <div class="res-bar-wrap"><div class="res-bar" style="width:82%"></div></div>
+                </div>
+                <span class="res-pct">82%</span>
+              </div>
+              <div class="res-item">
+                <div class="res-icon">🖥️</div>
+                <div class="res-info">
+                  <div class="res-name">Dashboard Web</div>
+                  <div class="res-bar-wrap"><div class="res-bar" style="width:68%"></div></div>
+                </div>
+                <span class="res-pct">68%</span>
+              </div>
+              <div class="res-item">
+                <div class="res-icon">📡</div>
+                <div class="res-info">
+                  <div class="res-name">Sensores IoT</div>
+                  <div class="res-bar-wrap"><div class="res-bar" style="width:91%"></div></div>
+                </div>
+                <span class="res-pct">91%</span>
+              </div>
+              <div class="res-item">
+                <div class="res-icon">🤖</div>
+                <div class="res-info">
+                  <div class="res-name">Modelos IA</div>
+                  <div class="res-bar-wrap"><div class="res-bar" style="width:74%"></div></div>
+                </div>
+                <span class="res-pct">74%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('aplicacion')">← Aplicación</button>
+          <button class="btn-primary" onclick="goTo('conclusiones')">Conclusiones →</button>
+        </div>
+      </section>
+
+      <section class="section" id="conclusiones">
+        <div class="section-header">
+          <h2>🏆 Conclusiones</h2>
+          <p>La gestión del conocimiento como motor de la modernización agrícola</p>
+        </div>
+        <div class="conclusion-grid">
+          <div class="conclusion-card">
+            <div class="conc-number">01</div>
+            <div class="conc-icon">🌱</div>
+            <h3>Modernización del Agro</h3>
+            <p>La gestión del conocimiento permite modernizar el sector agrícola colombiano, haciéndolo más eficiente y competitivo.</p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conc-number">02</div>
+            <div class="conc-icon">🤝</div>
+            <h3>Combinación de Saberes</h3>
+            <p>Combinar el conocimiento tradicional del agricultor con la tecnología es la clave del éxito de AGRODATA.</p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conc-number">03</div>
+            <div class="conc-icon">📈</div>
+            <h3>Datos = Productividad</h3>
+            <p>El uso de datos en tiempo real mejora la productividad y reduce significativamente los riesgos de pérdida.</p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conc-number">04</div>
+            <div class="conc-icon">🏆</div>
+            <h3>Ventaja Competitiva</h3>
+            <p>Las empresas que gestionan bien su conocimiento son más ágiles, adaptables y competitivas en el mercado.</p>
+          </div>
+        </div>
+        <div class="card mt-2 final-card">
+          <div class="final-content">
+            <div class="final-left">
+              <h3>AGRODATA SOLUTIONS</h3>
+              <p>Una empresa que demuestra que la tecnología y el conocimiento organizacional pueden transformar el sector agrícola en Colombia y Latinoamérica.</p>
+            </div>
+            <div class="final-right">
+              <div class="final-stat"><span class="f-num">560+</span><span>Cultivos monitoreados</span></div>
+              <div class="final-stat"><span class="f-num">38%</span><span>Incremento en rendimiento</span></div>
+              <div class="final-stat"><span class="f-num">94%</span><span>Precisión en predicciones</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-nav-footer">
+          <button class="btn-ghost-green" onclick="goTo('reportes')">← Reportes</button>
+          <button class="btn-primary" onclick="goTo('inicio')">↑ Volver al Inicio</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
